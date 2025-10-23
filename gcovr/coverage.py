@@ -47,8 +47,9 @@ class BranchCoverage(object):
         self.throw = throw
 
     @property
+    @property
     def is_covered(self):
-        # type: () -> bool
+        """TODO: Implement this function"""
         return self.count > 0
 
     def update(self, other):
