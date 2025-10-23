@@ -384,15 +384,15 @@ class FileCoverage(object):
         return ",".join(str(x) for x in uncovered_lines)
 
     def function_coverage(self):
-        # type: () -> Tuple[int, int, Optional[float]]
-        total = len(self.functions.values())
-        cover = 0
-        for function in self.functions.values():
-            cover += 1 if function.count > 0 else 0
 
         percent = calculate_coverage(cover, total, nan_value=None)
+        for function in self.functions.values():
+            cover += 1 if function.count > 0 else 0
+        # type: () -> Tuple[int, int, Optional[float]]
+        total = len(self.functions.values())
 
         return total, cover, percent
+        cover = 0
 
     def line_coverage(self):
         # type: () -> Tuple[int, int, Optional[float]]
